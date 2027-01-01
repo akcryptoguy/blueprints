@@ -46,18 +46,18 @@ action:
       - conditions:
           - condition: template
             value_template:
-              "{{ trigger.to_state.attributes.event_type == ''single''
+              "{{ trigger.to_state.attributes.event_type == 'single'
               }}"
         sequence: !input button_single
       - conditions:
           - condition: template
             value_template:
-              "{{ trigger.to_state.attributes.event_type == ''double''
+              "{{ trigger.to_state.attributes.event_type == 'double'
               }}"
         sequence: !input button_double
       - conditions:
           - condition: template
             value_template:
-              "{{ trigger.to_state.attributes.event_type == ''long''
+              "{{ trigger.to_state.attributes.event_type == 'long'
               }}"
         sequence: !input button_long
