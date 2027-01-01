@@ -1,0 +1,63 @@
+blueprint:
+  name: Sonoff SNZB-01P Event Controller
+  description:
+    "Control actions for all 3 events (Single, Double, Long) of
+    the  Sonoff SNZB-01P using the Event entity in Zigbee2MQTT (Z2M).
+
+    "
+  domain: automation
+  input:
+    sonoff_event_entity:
+      name: Sonoff Event Entity
+      description: The event entity for the switch (e.g. event.switch_sonoff_action)
+      selector:
+        entity:
+          domain:
+            - event
+          multiple: false
+          reorder: false
+    button_single:
+      name: Single Press
+      default: []
+      selector:
+        action: {}
+    button_double:
+      name: Double Press
+      default: []
+      selector:
+        action: {}
+    button_long:
+      name: Long Press
+      default: []
+      selector:
+        action: {}
+  source_url: https://github.com/akcryptoguy/blueprints/blob/main/ha-blueprint-sonoff-single-button.yaml
+mode: restart
+max_exceeded: silent
+trigger:
+  - platform: state
+    entity_id: !input sonoff_event_entity
+condition:
+  - condition: template
+    value_template: >
+      {{ trigger.from_state.state not in ['unavailable','unknown'] }}
+action:
+  - choose:
+      - conditions:
+          - condition: template
+            value_template:
+              "{{ trigger.to_state.attributes.event_type == 'single'
+              }}"
+        sequence: !input button_single
+      - conditions:
+          - condition: template
+            value_template:
+              "{{ trigger.to_state.attributes.event_type == 'double'
+              }}"
+        sequence: !input button_double
+      - conditions:
+          - condition: template
+            value_template:
+              "{{ trigger.to_state.attributes.event_type == 'long'
+              }}"
+        sequence: !input button_long
